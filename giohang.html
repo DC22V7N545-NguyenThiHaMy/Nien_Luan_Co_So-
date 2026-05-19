@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - Cửa Hàng Trang Sức</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1><a href="index.html" style="text-decoration: none; color: inherit;">DC22v7N545</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#products">Danh Mục <span class="dropdown-arrow">▾</span></a>
+                    <ul class="dropdown-menu" id="categories-dropdown">
+                        <li class="loading-categories">Đang tải...</li>
+                    </ul>
+                </li>
+                <li><a href="index.html#products">Sản Phẩm</a></li>
+                <li><a href="index.html#contact">Liên Hệ</a></li>
+                <li><a href="giohang.html" class="active">Giỏ Hàng</a></li>
+                <li class="auth-buttons"><a href="#" id="login-btn">Đăng Nhập</a></li>
+                <li class="auth-buttons"><a href="#" id="register-btn">Đăng Ký</a></li>
+                <li id="user-menu" class="user-menu" style="display:none;">
+                    <a href="#" id="user-menu-toggle"><span id="user-name"></span> ▾</a>
+                    <ul id="user-dropdown" class="user-dropdown">
+                        <li><span id="user-email"></span></li>
+                        <li><a href="donhang.html" id="user-orders-link">Đơn hàng của tôi</a></li>
+                        <li><a href="admin.html" id="user-admin-link" style="display:none;">Trang Admin</a></li>
+                        <li><a href="#" id="logout-link">Đăng Xuất</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Login Modal (dùng lại giống index) -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="login-close-btn">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mật khẩu:</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Nhập</button>
+                <p class="message">Chưa có tài khoản? <a href="#" id="show-register-from-login">Đăng ký ngay</a></p>
+            </form>
+            <div id="login-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="register-close-btn">&times;</span>
+            <h2>Đăng Ký</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-fullname">Họ và Tên:</label>
+                    <input type="text" id="register-fullname" name="ho_ten" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Số điện thoại:</label>
+                    <input type="tel" id="register-phone" name="so_dien_thoai" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mật khẩu:</label>
+                    <input type="password" id="register-password" name="mat_khau" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Xác nhận Mật khẩu:</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Ký</button>
+                <p class="message">Đã có tài khoản? <a href="#" id="show-login-from-register">Đăng nhập</a></p>
+            </form>
+            <div id="register-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <main class="container">
+        <h2 style="margin-top: 20px;">Giỏ Hàng Của Bạn</h2>
+        <div id="cart-empty" class="empty-state" style="display:none;">
+            <p>Giỏ hàng của bạn đang trống.</p>
+            <a href="index.html#products" class="btn">Tiếp tục mua sắm</a>
+        </div>
+
+        <div id="cart-wrapper" class="card" style="display:none; margin-top: 20px;">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>Sản phẩm</th>
+                        <th>Giá</th>
+                        <th>Số lượng</th>
+                        <th>Thành tiền</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody id="cart-table-body"></tbody>
+            </table>
+            <div class="cart-summary" style="margin-top: 20px; text-align: right;">
+                <p><strong>Tổng tiền:</strong> <span id="cart-total">0 đ</span></p>
+            </div>
+
+            <div class="form-actions" style="margin-top: 16px; text-align:right;">
+                <button id="btn-go-checkout" class="btn btn-primary">Mua</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cửa Hàng Trang Sức. All rights reserved.</p>
+    </footer>
+
+    <script src="auth-handler.js"></script>
+    <script src="giohang.js"></script>
+</body>
+</html>
+
+
