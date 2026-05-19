@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa Hàng Trang Sức</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1>DC22v7N545</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#products">Danh Mục <span class="dropdown-arrow">▾</span></a>
+                    <ul class="dropdown-menu" id="categories-dropdown">
+                        <li class="loading-categories">Đang tải...</li>
+                    </ul>
+                </li>
+                <li><a href="index.html#products">Sản Phẩm</a></li>
+                <li><a href="index.html#contact">Liên Hệ</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li>
+                <li class="auth-buttons"><a href="#" id="login-btn">Đăng Nhập</a></li>
+                <li class="auth-buttons"><a href="#" id="register-btn">Đăng Ký</a></li>
+                <li id="user-menu" class="user-menu" style="display:none;">
+                    <a href="#" id="user-menu-toggle"><span id="user-name"></span> ▾</a>
+                    <ul id="user-dropdown" class="user-dropdown">
+                        <li><span id="user-email"></span></li>
+                        <li><a href="donhang.html" id="user-orders-link">Đơn hàng của tôi</a></li>
+                        <li><a href="admin.html" id="user-admin-link" style="display:none;">Trang Admin</a></li>
+                        <li><a href="#" id="logout-link">Đăng Xuất</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="login-close-btn">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mật khẩu:</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Nhập</button>
+                <p class="message">Chưa có tài khoản? <a href="#" id="show-register-from-login">Đăng ký ngay</a></p>
+            </form>
+            <div id="login-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="register-close-btn">&times;</span>
+            <h2>Đăng Ký</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-fullname">Họ và Tên:</label>
+                    <input type="text" id="register-fullname" name="ho_ten" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Số điện thoại:</label>
+                    <input type="tel" id="register-phone" name="so_dien_thoai" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mật khẩu:</label>
+                    <input type="password" id="register-password" name="mat_khau" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Xác nhận Mật khẩu:</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Ký</button>
+                <p class="message">Đã có tài khoản? <a href="#" id="show-login-from-register">Đăng nhập</a></p>
+            </form>
+            <div id="register-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Khám phá vẻ đẹp tinh túy</h1>
+            <p>Tuyển chọn những món trang sức cao cấp, độc đáo và đầy phong cách.</p>
+            <a href="#products" class="btn">Mua sắm ngay</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <!-- Categories section removed - now shown in navigation dropdown -->
+
+        <section id="products">
+            <h2>Sản Phẩm Nổi Bật</h2>
+            <div class="product-list">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+        </section>
+
+        <section id="why-choose-us">
+            <h2>Tại sao chọn chúng tôi?</h2>
+            <div class="features">
+                <div class="feature-item">
+                    <h3>Chất lượng vượt trội</h3>
+                    <p>Mỗi sản phẩm được chế tác tỉ mỉ từ vật liệu cao cấp nhất.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Thiết kế độc đáo</h3>
+                    <p>Phong cách riêng biệt, dẫn đầu xu hướng.</p>
+                </div>
+                <div class="feature-item">
+                    <h3>Dịch vụ khách hàng</h3>
+                    <p>Luôn sẵn sàng hỗ trợ bạn 24/7.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials">
+            <h2>Khách hàng nói gì về chúng tôi?</h2>
+            <div class="testimonial-list">
+                <div class="testimonial-item">
+                    <p>"Trang sức ở đây thật sự rất đẹp và chất lượng. Tôi rất hài lòng!"</p>
+                    <h4>- Nguyễn Thị A</h4>
+                </div>
+                <div class="testimonial-item">
+                    <p>"Dịch vụ tư vấn rất chuyên nghiệp, tôi đã tìm được món đồ ưng ý."</p>
+                    <h4>- Trần Văn B</h4>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="contact-section">
+            <div class="contact-card card">
+                <div class="contact-info">
+                    <h2>Liên hệ với chúng tôi</h2>
+                    <p class="muted">Hỗ trợ 8:00 - 21:00 mỗi ngày</p>
+                    <ul class="contact-list">
+                        <li><strong>Điện thoại:</strong> 0123 456 789</li>
+                        <li><strong>Email:</strong> support@trangsuc.vn</li>
+                        <li><strong>Địa chỉ:</strong> 123 Phố Vàng, Quận Kim Cương, TP. HCM</li>
+                    </ul>
+                </div>
+                <div class="contact-form">
+                    <h3>Gửi tin nhắn</h3>
+                    <form id="contact-form">
+                        <div class="form-grid">
+                            <label>Họ và tên
+                                <input type="text" name="fullname" required>
+                            </label>
+                            <label>Email
+                                <input type="email" name="email" required>
+                            </label>
+                            <label>Số điện thoại
+                                <input type="tel" name="phone" required>
+                            </label>
+                            <label>Tiêu đề
+                                <input type="text" name="subject" required>
+                            </label>
+                        </div>
+                        <label>Nội dung
+                            <textarea name="message" rows="4" required></textarea>
+                        </label>
+                        <div class="form-actions" style="margin-top: 12px;">
+                            <button type="submit" class="btn">Gửi yêu cầu</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cửa Hàng Trang Sức. All rights reserved.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
