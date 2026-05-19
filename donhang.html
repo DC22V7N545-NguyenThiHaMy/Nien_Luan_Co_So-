@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đơn hàng của tôi - Cửa Hàng Trang Sức</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1><a href="index.html" style="text-decoration: none; color: inherit;">DC22v7N545</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li class="nav-dropdown">
+                    <a href="#">Danh Mục <span class="dropdown-arrow">▾</span></a>
+                    <ul class="dropdown-menu" id="categories-dropdown">
+                        <li class="loading-categories">Đang tải...</li>
+                    </ul>
+                </li>
+                <li><a href="index.html#products">Sản Phẩm</a></li>
+                <li><a href="#">Liên Hệ</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li>
+                <li class="auth-buttons"><a href="#" id="login-btn">Đăng Nhập</a></li>
+                <li class="auth-buttons"><a href="#" id="register-btn">Đăng Ký</a></li>
+                <li id="user-menu" class="user-menu" style="display:none;">
+                    <a href="#" id="user-menu-toggle"><span id="user-name"></span> ▾</a>
+                    <ul id="user-dropdown" class="user-dropdown">
+                        <li><span id="user-email"></span></li>
+                        <li><a href="donhang.html" id="user-orders-link">Đơn hàng của tôi</a></li>
+                        <li><a href="admin.html" id="user-admin-link" style="display:none;">Trang Admin</a></li>
+                        <li><a href="#" id="logout-link">Đăng Xuất</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container checkout-container">
+        <div class="checkout-header">
+            <h2>Đơn hàng của tôi</h2>
+            <a href="giohang.html" class="btn btn-secondary">← Quay lại giỏ hàng</a>
+        </div>
+
+        <div id="orders-empty" class="empty-state" style="display:none;">
+            <p>Chưa có đơn hàng nào.</p>
+            <a href="index.html#products" class="btn">Tiếp tục mua sắm</a>
+        </div>
+
+        <div id="orders-list" class="orders-list"></div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cửa Hàng Trang Sức. All rights reserved.</p>
+    </footer>
+
+    <script src="auth-handler.js"></script>
+    <script src="donhang.js"></script>
+</body>
+</html>
+
+
