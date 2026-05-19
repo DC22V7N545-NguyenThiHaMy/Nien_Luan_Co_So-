@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi Tiết Sản Phẩm - Cửa Hàng Trang Sức</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                <h1><a href="index.html" style="text-decoration: none; color: inherit;">DC22v7N545</a></h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html">Trang Chủ</a></li>
+                <li class="nav-dropdown">
+                    <a href="index.html#products">Danh Mục <span class="dropdown-arrow">▾</span></a>
+                    <ul class="dropdown-menu" id="categories-dropdown">
+                        <li class="loading-categories">Đang tải...</li>
+                    </ul>
+                </li>
+                <li><a href="index.html#products">Sản Phẩm</a></li>
+                <li><a href="index.html#contact">Liên Hệ</a></li>
+                <li><a href="giohang.html">Giỏ Hàng</a></li>
+                <li class="auth-buttons"><a href="#" id="login-btn">Đăng Nhập</a></li>
+                <li class="auth-buttons"><a href="#" id="register-btn">Đăng Ký</a></li>
+                <li id="user-menu" class="user-menu" style="display:none;">
+                    <a href="#" id="user-menu-toggle"><span id="user-name"></span> ▾</a>
+                    <ul id="user-dropdown" class="user-dropdown">
+                        <li><span id="user-email"></span></li>
+                        <li><a href="donhang.html" id="user-orders-link">Đơn hàng của tôi</a></li>
+                        <li><a href="admin.html" id="user-admin-link" style="display:none;">Trang Admin</a></li>
+                        <li><a href="#" id="logout-link">Đăng Xuất</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="login-close-btn">&times;</span>
+            <h2>Đăng Nhập</h2>
+            <form id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email:</label>
+                    <input type="email" id="login-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Mật khẩu:</label>
+                    <input type="password" id="login-password" name="password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Nhập</button>
+                <p class="message">Chưa có tài khoản? <a href="#" id="show-register-from-login">Đăng ký ngay</a></p>
+            </form>
+            <div id="login-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="register-close-btn">&times;</span>
+            <h2>Đăng Ký</h2>
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="register-fullname">Họ và Tên:</label>
+                    <input type="text" id="register-fullname" name="ho_ten" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-email">Email:</label>
+                    <input type="email" id="register-email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">Số điện thoại:</label>
+                    <input type="tel" id="register-phone" name="so_dien_thoai" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-password">Mật khẩu:</label>
+                    <input type="password" id="register-password" name="mat_khau" required>
+                </div>
+                <div class="form-group">
+                    <label for="register-confirm-password">Xác nhận Mật khẩu:</label>
+                    <input type="password" id="register-confirm-password" required>
+                </div>
+                <button type="submit" class="btn">Đăng Ký</button>
+                <p class="message">Đã có tài khoản? <a href="#" id="show-login-from-register">Đăng nhập</a></p>
+            </form>
+            <div id="register-message" class="auth-message"></div>
+        </div>
+    </div>
+
+    <main class="container">
+        <div class="breadcrumbs">
+            <a href="index.html">Trang chủ</a>
+            <span>/</span>
+            <a href="index.html#products">Sản phẩm</a>
+            <span>/</span>
+            <span id="breadcrumb-product-name">Chi tiết</span>
+        </div>
+
+        <div id="product-detail-container" class="product-detail-container">
+            <div id="loading" class="loading" style="text-align: center; padding: 60px 0;">
+                <p>Đang tải thông tin sản phẩm...</p>
+            </div>
+            <div id="product-not-found" style="display: none; text-align: center; padding: 60px 0;">
+                <h2>Sản phẩm không tồn tại</h2>
+                <p>Không tìm thấy sản phẩm bạn đang tìm kiếm.</p>
+                <a href="index.html" class="btn">Quay về trang chủ</a>
+            </div>
+            <div id="product-detail-wrapper" class="product-detail-wrapper" style="display: none;">
+                <!-- Product Images Section -->
+                <div class="product-images-section">
+                    <div class="main-image-wrapper">
+                        <img id="main-product-image" src="" alt="Product Image">
+                    </div>
+                    <div class="thumbnail-images" id="thumbnail-images">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Info Section -->
+                <div class="product-info-section">
+                    <h1 class="product-title" id="product-title"></h1>
+                    <div class="product-meta">
+                        <span class="product-code">Mã: <span id="product-code"></span></span>
+                        <span class="product-category">Danh mục: <span id="product-category"></span></span>
+                    </div>
+                    <div class="product-specs">
+                        <span id="product-brand"></span>
+                        <span id="product-material"></span>
+                    </div>
+                    <div class="stock-info" id="stock-info"></div>
+                    <div class="product-price-section">
+                        <span class="product-price" id="product-price"></span>
+                        <span class="product-original-price" id="product-original-price" style="display: none;"></span>
+                        <span class="sale-badge" id="sale-badge" style="display: none;">Giảm giá</span>
+                    </div>
+                    <div class="product-description" id="product-short-description"></div>
+                    <div class="product-description" id="product-full-description" style="margin-top: 20px;"></div>
+                    <div class="product-actions" style="margin-top: 30px; display: flex; gap: 15px;">
+                        <button class="btn btn-primary" id="btn-add-to-cart">Thêm vào giỏ hàng</button>
+                        <button class="btn" onclick="window.history.back()">Quay lại</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Cửa Hàng Trang Sức. All rights reserved.</p>
+    </footer>
+
+    <script src="auth-handler.js"></script>
+    <script src="chitiet.js"></script>
+</body>
+</html>
